@@ -20,9 +20,11 @@ Repository containing the Coursework and projects for the Software Modelling and
 📁 [Lab Practice 5](./LabPractice5/)
 📁 [Lab Practice 6](./LabPractice6/)
 
+### 🅿️ Final Project - ParKooK
 
 
-This repository is based on USE (UML-based Specification Environment)
+
+This repository is based on USE (UML-based Specification Environment) and Java Language.
 
 ### 👩‍💻 Author
 
