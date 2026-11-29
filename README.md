@@ -8,21 +8,24 @@ Repository containing the Coursework and projects for the Software Modelling and
 * Year: 3rd Year
 * Course: Software Modelling and Design
 * Academic Year: 2026/2027
+## 📂 CourseWork
 
-### 📂 CourseWork
-* #### Class Practices
-📁 [Library Practice Model](./Library%20Practice%20Model/)
-  
-* #### Lab Practices
-📁 [Lab Practice 1](./Lab%20Practice%201/)
-📁 [Lab Practice 2](./Lab%20Practice%202/)
-📁 [Lab Practice 3](./LabPractice3/)
-📁 [Lab Practice 5](./LabPractice5/)
-📁 [Lab Practice 6](./LabPractice6/)
+### Class Practices
+* 📁 [Library Practice Model](./Library%20Practice%20Model/)
 
-### 🅿️ Final Project - ParKooK
-*📁 [Class Diagram (USE)](./Parkook/ProyectoParking.use)
-*📁 [Layout](./Parkook/LayoutParking.clt)
+### Lab Practices
+* 📁 [Lab Practice 1](./Lab%20Practice%201/)
+* 📁 [Lab Practice 2](./Lab%20Practice%202/)
+* 📁 [Lab Practice 3](./LabPractice3/)
+* 📁 [Lab Practice 5](./LabPractice5/)
+* 📁 [Lab Practice 6](./LabPractice6/)
+
+---
+
+## 🅿️ Final Project — ParKooK
+* 📄 [Class Diagram (USE)](./Parkook/ProyectoParking.use)
+* 🗺️ [Layout](./Parkook/LayoutParking.clt)
+
 
 
 
