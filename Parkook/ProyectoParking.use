@@ -1,0 +1,160 @@
+model parking_v1
+
+
+----------- Classes -----------
+
+class Clock
+    attributes
+        now : Integer
+end
+
+abstract class Parking
+    attributes
+        numPlazasTotal : Integer derive : numplazasNormales + numPlazasMinusvalido + numPlazasCargaElectrica + numPlazasNoDisponibles
+        numplazasNormales : Integer
+        numPlazasMinusvalido : Integer
+        numPlazasCargaElectrica : Integer
+        numPlazasNoDisponibles : Integer derive : numPlazasTotal - numPlazasDisponibles
+        numPlazasDisponibles : Integer derive : numPlazasNormalesDisponibles + numPlazasCargaElectricaDisponibles + numPlazasMinusvalidoDisponibles + numPlazasMotoDisponibles
+        numPlazasNormalesDisponibles : Integer derive : plaza->select(p | p.oclIsTypeOf(PlazaNormal) and p.estado.oclIsTypeOf(Libre))->size()
+        numPlazasCargaElectricaDisponibles : Integer derive : plaza->select(p | p.oclIsTypeOf(PlazaDeCarga) and p.estado.oclIsTypeOf(Libre))->size()
+        numPlazasMinusvalidoDisponibles : Integer derive : plaza->select(p | p.oclIsTypeOf(PlazaMinusvalido) and p.estado.oclIsTypeOf(Libre))->size()
+        numPlazasMotoDisponibles : Integer derive : plaza->select(p | p.oclIsTypeOf(PlazaMoto) and p.estado.oclIsTypeOf(Libre))->size()
+        precioMinuto : Integer
+end
+
+
+class ParkingPorPlantas < Parking
+    attributes
+        alturaMaxima: Integer
+        pesoMaximo: Integer
+        numPlantas : Integer
+    
+end
+
+class ParkingSuperficie < Parking
+
+end
+
+abstract class Plaza
+    attributes
+        idPlaza : Integer
+end
+
+class PlazaNormal < Plaza
+    attributes
+        alquilada: Boolean
+end
+
+class PlazaMinusvalido < Plaza
+
+end
+
+abstract class Estado
+end
+
+class Libre < Estado
+end
+
+class Reservada < Estado
+    attributes
+        tiempoMaxReserva: Integer
+        inicioReserva: Integer
+        finReserva: Integer
+        tiempoReserva: Integer derive: finReserva - inicioReserva
+end
+
+class Ocupada < Estado
+    attributes
+        inicioOcupada: Integer
+        finOcupada: Integer
+        tiempoOcupada: Integer derive: finOcupada - inicioOcupada
+end
+
+
+class PlazaDeCarga < Plaza
+    attributes
+        tiempoDeEstacionamientoMax : Integer
+        cargando: Boolean
+        precioCargaMinutoEnCts : Integer
+        minutosCargando : Integer
+        precioCarga : Integer derive : precioCargaMinutoEnCts * minutosCargando
+end
+
+class PlazaMoto < Plaza
+
+end
+
+class Vehiculo
+    attributes
+        altura: Integer
+        matricula: String
+end
+
+class Coche < Vehiculo
+    attributes
+        minusvalido : Boolean
+end
+
+class CocheElectrico < Coche
+    attributes
+        bateria : Integer
+end
+
+class Moto < Vehiculo
+
+end
+----------- End of Classes -----------
+
+----------- Associations -----------
+aggregation estado between 
+    Plaza[1] role plaza
+    Estado[1] role estado 
+end 
+
+association parkingPlaza between 
+    Parking[1] role parking
+    Plaza[*] role plaza 
+end
+
+association parkingMoto between 
+    PlazaMoto[1] role vehiculo
+    Moto[0..1] role plaza 
+end
+
+association parkingCoche between 
+    PlazaNormal[1] role plaza
+    Coche[0..1] role vehiculo 
+end
+
+association parkingCocheElectrico between 
+    PlazaDeCarga[1] role plazaCarga
+    CocheElectrico[0..1] role vehiculo 
+end
+
+association plazaDeMinusvalido between 
+    PlazaMinusvalido[1] role plazaMinusvalido
+    Coche[0..1] role vehiculo 
+end
+
+
+
+
+
+----------- End of associatoins ----------
+
+
+
+
+----------- Invariants -----------
+constraints
+
+context PlazaDeCarga
+    -- Los minutos cargando no exceden la carga MAX
+    inv TiempoCargaMenorMaximo : tiempoDeEstacionamientoMax >= minutosCargando
+
+context ReservaDePlaza
+    -- El finReserva debe ser siempre mayor a inicioReserva
+    inv OrdenReserva : inicioReserva < finReserva
+
+----------- End of invariants -----------
