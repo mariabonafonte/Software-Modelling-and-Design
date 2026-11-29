@@ -21,6 +21,9 @@ Repository containing the Coursework and projects for the Software Modelling and
 📁 [Lab Practice 6](./LabPractice6/)
 
 ### 🅿️ Final Project - ParKooK
+📁 [Class Diagram (USE)](./Parkook/ProyectoParking.use)
+📁 [Layout](./Parkook/LayoutParking.clt)
+
 
 
 
